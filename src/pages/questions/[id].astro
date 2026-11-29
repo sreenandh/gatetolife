@@ -1,0 +1,41 @@
+---
+import Icon from '../../components/Icon';
+import Layout from '../../layouts/Layout.astro';
+import PracticeQuestion from '../../components/QuestionPlayer';
+import { getQuestions } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await getQuestions()).map((question) => ({
+    params: { id: question.id },
+    props: { question },
+  }));
+}
+const { question } = Astro.props;
+---
+
+<Layout
+  title={question.title}
+  description={`Practice ${question.topic} for GATE CS & IT, with a worked explanation and every answer option explained.`}
+  active="questions"
+  wide
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/questions/">Question bank</a>
+    <Icon name="chevron" size={12} />
+    <a href={`/questions/?subject=${encodeURIComponent(question.subject)}`}>
+      {question.subject}
+    </a>
+    <Icon name="chevron" size={12} />
+    <span>Question {question.sourceNumber.toString().padStart(2, '0')}</span>
+  </nav>
+  <h1 class="sr-only">{question.title}</h1>
+  <PracticeQuestion question={question} client:load />
+  <noscript>
+    <section class="panel mt-24">
+      <p>JavaScript enables answer selection and saved progress.</p>
+      <details>
+        <summary>Read the worked explanation</summary>
+        <div class="prose" set:html={question.explanation} />
+      </details>
+    </section>
+  </noscript>
+</Layout>

@@ -1,0 +1,128 @@
+import { getCollection } from 'astro:content';
+import { unified } from 'unified';
+import remarkParse from 'remark-parse';
+import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
+import remarkRehype from 'remark-rehype';
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
+import rehypeKatex from 'rehype-katex';
+import rehypeStringify from 'rehype-stringify';
+import { codeToHtml } from 'shiki';
+import type { Question, SetInfo } from './schema';
+
+const renderer = unified()
+  .use(remarkParse)
+  .use(remarkGfm)
+  .use(remarkMath)
+  .use(remarkRehype)
+  .use(rehypeSanitize, {
+    ...defaultSchema,
+    attributes: {
+      ...defaultSchema.attributes,
+      code: [['className', /^language-./, 'math-inline', 'math-display']],
+    },
+  })
+  .use(rehypeKatex, { strict: 'error' })
+  .use(rehypeStringify);
+async function markdown(value: string) {
+  const file = await renderer.process(value);
+  if (file.messages.length)
+    throw new Error(
+      `Invalid mathematics: ${file.messages.map((m) => m.message).join('; ')}`,
+    );
+  const html = String(file);
+  const matches = [
+    ...html.matchAll(
+      /<pre><code class="language-(\w+)">([\s\S]*?)<\/code><\/pre>/g,
+    ),
+  ];
+  let output = html;
+  for (const match of matches) {
+    const code = match[2]
+      .replace(/&#x26;/g, '&')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"');
+    output = output.replace(
+      match[0],
+      await codeToHtml(code, {
+        lang: match[1],
+        themes: { light: 'github-light', dark: 'github-dark' },
+      }),
+    );
+  }
+  return output;
+}
+let cache: Promise<Question[]> | undefined;
+export function getQuestions() {
+  return (cache ??= (async () => {
+    const entries = await getCollection('questions');
+    const questions = await Promise.all(
+      entries.map(async (entry) => {
+        if (!entry.body?.trim())
+          throw new Error(`Missing worked explanation: ${entry.id}`);
+        const q = entry.data;
+        const optionsHtml: Question['optionsHtml'] = {};
+        if (q.type !== 'NAT')
+          for (const o of q.options)
+            optionsHtml[o.id] = {
+              text: await markdown(o.text),
+              explanation: await markdown(o.explanation),
+            };
+        return {
+          ...q,
+          id: entry.id,
+          explanation: await markdown(entry.body),
+          promptHtml: await markdown(q.prompt),
+          hintHtml: await markdown(q.hint),
+          takeawayHtml: await markdown(q.takeaway),
+          optionsHtml,
+        } as Question;
+      }),
+    );
+    return questions.sort((a, b) => a.sourceNumber - b.sourceNumber);
+  })());
+}
+export const sets: SetInfo[] = [
+  {
+    id: 'cs-model-01',
+    title: 'A little of everything.',
+    date: '2026-11-26',
+    description:
+      'Ten questions. Nine subjects. A good place to find your footing.',
+    minutes: 20,
+    questionIds: [
+      'unique-mst',
+      'master-theorem',
+      'deadlock-resources',
+      'cache-tag',
+      'language-classification',
+      'candidate-keys',
+      'network-delays',
+      'boolean-minimization',
+      'balls-and-boxes',
+      'unsequenced-c',
+    ],
+  },
+];
+export function validateSets(questions: Question[]) {
+  const ids = new Set(questions.map((q) => q.id));
+  for (const set of sets) {
+    if (new Set(set.questionIds).size !== set.questionIds.length)
+      throw new Error(`Duplicate question in ${set.id}`);
+    for (const id of set.questionIds)
+      if (!ids.has(id)) throw new Error(`Unknown question ${id} in ${set.id}`);
+  }
+}
+export const subjectCodes: Record<string, string> = {
+  Algorithms: 'AL',
+  'Operating Systems': 'OS',
+  'Computer Organization': 'CO',
+  'Theory of Computation': 'TO',
+  Databases: 'DB',
+  'Computer Networks': 'CN',
+  'Digital Logic': 'DL',
+  'Discrete Mathematics': 'DM',
+  'C Programming': 'CP',
+};

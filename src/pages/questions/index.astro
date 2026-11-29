@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import QuestionBank from '../../components/QuestionBank';
+import { getQuestions } from '../../lib/content';
+const questions = (await getQuestions()).map(
+  ({
+    id,
+    title,
+    subject,
+    topic,
+    difficulty,
+    type,
+    revision,
+    sourceNumber,
+  }) => ({
+    id,
+    title,
+    subject,
+    topic,
+    difficulty,
+    type,
+    revision,
+    sourceNumber,
+  }),
+);
+---
+
+<Layout title="Question bank" active="questions">
+  <header class="page-header">
+    <div class="eyebrow">
+      <span class="line"></span>FIND YOUR NEXT QUESTION
+    </div>
+    <h1>
+      A question for every <em class="accent">why.</em>
+    </h1>
+    <p>
+      Go by subject, follow a topic, or simply start somewhere. Each question is
+      a chance to understand a little more.
+    </p>
+  </header>
+  <QuestionBank questions={questions} client:load />
+  <noscript>
+    <p>
+      Enable JavaScript to filter questions and save progress. You can still
+      browse every question below.
+    </p>
+    <ul>
+      {questions.map((q) => (
+        <li>
+          <a href={`/questions/${q.id}/`}>{q.title}</a>
+        </li>
+      ))}
+    </ul>
+  </noscript>
+</Layout>

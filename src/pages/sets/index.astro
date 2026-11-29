@@ -1,0 +1,63 @@
+---
+import Icon from '../../components/Icon';
+import Layout from '../../layouts/Layout.astro';
+import { sets } from '../../lib/content';
+---
+
+<Layout title="Daily sets" active="sets">
+  <header class="page-header">
+    <div class="eyebrow">
+      <span class="line"></span>THE JOURNAL, ONE DAY AT A TIME
+    </div>
+    <h1>
+      Good days start <em class="accent">small.</em>
+    </h1>
+    <p>
+      A growing collection of the questions we study. Pick a set, work through
+      it, and make a little room for something new.
+    </p>
+  </header>
+  <div class="set-archive">
+    {[...sets].reverse().map((set) => (
+      <section class="feature-set">
+        <div class="feature-top">
+          <span class="set-number">CS & IT / MODEL PRACTICE 01</span>
+          <time class="tag" datetime={set.date}>
+            {new Date(`${set.date}T12:00:00Z`)
+              .toLocaleDateString('en-GB', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+                timeZone: 'Asia/Kolkata',
+              })
+              .toUpperCase()}
+          </time>
+        </div>
+        <h2>{set.title}</h2>
+        <p>{set.description}</p>
+        <div class="set-meta">
+          <span>
+            <Icon name="book" size={16} />
+            {set.questionIds.length} questions
+          </span>
+          <span>
+            <Icon name="clock" size={16} />
+            {set.minutes} minutes
+          </span>
+          <span>Unofficial model set</span>
+        </div>
+        <div class="feature-actions">
+          <a class="button primary" href={`/practice/?set=${set.id}`}>
+            Practice this set
+          </a>
+          <a class="button" href={`/practice/?set=${set.id}&mode=timed`}>
+            Try it timed
+          </a>
+          <a class="button ghost" href={`/sets/${set.id}/`}>
+            See questions
+          </a>
+        </div>
+      </section>
+    ))}
+  </div>
+</Layout>

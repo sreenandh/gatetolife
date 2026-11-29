@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Progress from '../components/Progress';
+import { getQuestions } from '../lib/content';
+const questions = (await getQuestions()).map(
+  ({
+    id,
+    title,
+    subject,
+    topic,
+    difficulty,
+    type,
+    revision,
+    sourceNumber,
+  }) => ({
+    id,
+    title,
+    subject,
+    topic,
+    difficulty,
+    type,
+    revision,
+    sourceNumber,
+  }),
+);
+---
+
+<Layout title="My progress" active="progress" noindex>
+  <header class="page-header">
+    <div class="eyebrow">
+      <span class="line"></span>LOOK HOW FAR YOU’VE COME
+    </div>
+    <h1>
+      Small wins <em class="accent">add up.</em>
+    </h1>
+    <p>
+      No ranks, no comparisons. Just a clear picture of your own learning, saved
+      on this device.
+    </p>
+  </header>
+  <Progress questions={questions} client:load />
+</Layout>

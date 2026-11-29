@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About this little project" active="about">
+  <header class="page-header">
+    <div class="eyebrow">
+      <span class="line"></span>BUILT WHILE LEARNING
+    </div>
+    <h1>
+      A notebook with <em class="accent">an open door.</em>
+    </h1>
+    <p>
+      Gate to Life began with a simple idea: the questions I study shouldn’t
+      disappear into a folder. They should become something useful for the next
+      person, too.
+    </p>
+  </header>
+  <article class="panel prose" style="max-width:760px">
+    <h2>Understand the why.</h2>
+    <p>
+      This is an independent, growing study journal for GATE Computer Science &
+      Information Technology. Every published question includes a worked
+      explanation, a discussion of its options, and a small idea to carry into
+      the next problem.
+    </p>
+    <p>
+      The first collection contains ten translated model questions, not an
+      official GATE paper. Its answers have been checked against the supplied
+      key, with expanded reasoning and corrections to incomplete explanations.
+      Subject and difficulty labels are editorial guidance.
+    </p>
+    <h2>Free to study. Open to improve.</h2>
+    <p>
+      The application code is open source. You can suggest a correction,
+      contribute a better explanation, or build on the project at{' '}
+      <a
+        href="https://github.com/sreenandh/gatetolife"
+        target="_blank"
+        rel="noreferrer"
+      >
+        sreenandh/gatetolife
+      </a>
+      . External question material remains attributed to its source; the code
+      license does not grant ownership of third-party question text.
+    </p>
+    <h2>Your progress stays with you.</h2>
+    <p>
+      You don’t need an account. Attempts, bookmarks, and notes are stored in
+      your browser using IndexedDB; your theme preference uses localStorage. We
+      do not send your study history to a server. The hosting provider receives
+      ordinary web requests. There are no advertising trackers or third-party
+      analytics in this release.
+    </p>
+    <p>
+      Browser storage can be cleared or unavailable, and it is specific to this
+      site address. Use <a href="/settings/">export and import</a> to keep a
+      backup or move your progress between devices. Account syncing is planned
+      for a later release.
+    </p>
+    <h2>Keep us honest.</h2>
+    <p>
+      Good explanations improve with scrutiny. Each question has a correction
+      link. If you find a mistake, include your reasoning and a reliable source
+      so it can be reviewed.
+    </p>
+    <p>Gate to Life is not affiliated with GATE, the IITs, or IISc.</p>
+  </article>
+</Layout>

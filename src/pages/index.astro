@@ -1,0 +1,171 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon';
+import DeskProgress, { ResumeBanner } from '../components/DeskProgress';
+import SplitText from '../components/SplitText';
+import { getQuestions, sets, subjectCodes, validateSets } from '../lib/content';
+const questions = await getQuestions();
+validateSets(questions);
+const latest = sets[sets.length - 1];
+const subjects = [...new Set(questions.map((q) => q.subject))];
+---
+
+<Layout>
+  <section class="hero" aria-label="Welcome to your study desk">
+    <div>
+      <div class="eyebrow">
+        <span class="line"></span>AN OPEN STUDY JOURNAL · GATE CS & IT
+      </div>
+      <h1>
+        <SplitText text="One question" client:load />
+        <em>closer.</em>
+      </h1>
+      <p>
+        Not everything has to click today.
+        <br />A question, a good explanation, a small step forward.
+      </p>
+    </div>
+    <figure
+      class="hero-art"
+      aria-label="A hand-drawn path connecting small steps toward an open gate"
+    >
+      <svg viewBox="0 0 345 230" role="img">
+        <defs>
+          <pattern
+            id="desk-grid"
+            width="22"
+            height="22"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx="1" cy="1" r=".7" fill="currentColor" opacity=".17" />
+          </pattern>
+        </defs>
+        <rect x="5" y="6" width="330" height="207" fill="url(#desk-grid)" />
+        <path
+          d="M42 177C65 177 59 131 91 131S113 166 147 147 168 86 200 86 219 106 247 75"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-dasharray="4 5"
+          opacity=".7"
+        />
+        <g fill="var(--surface)" stroke="currentColor" stroke-width="1.8">
+          <circle cx="42" cy="177" r="5" />
+          <circle cx="91" cy="131" r="5" />
+          <circle cx="147" cy="147" r="5" />
+          <circle cx="200" cy="86" r="5" />
+        </g>
+        <circle cx="42" cy="177" r="2" fill="currentColor" />
+        <path
+          d="M248 80V45a25 25 0 0 1 50 0v35M258 80V45a15 15 0 0 1 30 0v35M246 81h54"
+          stroke="currentColor"
+          stroke-width="1.8"
+          fill="none"
+        />
+        <path
+          d="M270 74V59m0 0-4 4m4-4 4 4"
+          stroke="currentColor"
+          stroke-width="1.4"
+          fill="none"
+        />
+        <text x="24" y="204" class="art-label">
+          YOU ARE HERE
+        </text>
+        <text x="158" y="187" class="art-note" transform="rotate(-6 158 187)">
+          small steps count.
+        </text>
+        <path
+          d="M172 195q58 4 119-10"
+          stroke="currentColor"
+          fill="none"
+          stroke-width=".9"
+          opacity=".4"
+        />
+        <text x="249" y="104" class="art-label">
+          KEEP GOING
+        </text>
+      </svg>
+    </figure>
+  </section>
+  <ResumeBanner client:load />
+  <div class="section-heading">
+    <h2>
+      On the desk today <span>Set 01</span>
+    </h2>
+    <a class="text-link" href="/sets/">
+      The daily archive
+    </a>
+  </div>
+  <div class="home-columns">
+    <section class="feature-set">
+      <div class="feature-top">
+        <span class="set-number">CS & IT / MODEL PRACTICE 01</span>
+        <span class="tag">26 NOV 2026</span>
+      </div>
+      <h2>{latest.title}</h2>
+      <p>{latest.description}</p>
+      <div class="set-meta">
+        <span>
+          <Icon name="book" size={15} />
+          {latest.questionIds.length} questions
+        </span>
+        <span>
+          <Icon name="clock" size={15} />
+          {latest.minutes} min timed
+        </span>
+        <span>
+          <Icon name="layers" size={15} />
+          {subjects.length} subjects
+        </span>
+      </div>
+      <div class="feature-actions">
+        <a class="button primary" href={`/practice/?set=${latest.id}`}>
+          <Icon name="book" size={16} />
+          Let’s practice
+        </a>
+        <a class="button" href={`/practice/?set=${latest.id}&mode=timed`}>
+          <Icon name="clock" size={16} />
+          Take a timed set
+        </a>
+      </div>
+      <div class="set-bottom">
+        <span>Every question comes with the why.</span>
+        <a href={`/sets/${latest.id}/`}>See the questions</a>
+      </div>
+    </section>
+    <DeskProgress ids={questions.map((q) => q.id)} client:load />
+  </div>
+  <section class="subjects-section">
+    <div class="section-heading">
+      <h2>Follow your curiosity</h2>
+      <a class="text-link" href="/questions/">
+        All questions
+      </a>
+    </div>
+    <div class="subject-grid">
+      {subjects.map((subject) => (
+        <a
+          class="subject-item"
+          href={`/questions/?subject=${encodeURIComponent(subject)}`}
+        >
+          <span class="subject-code">{subjectCodes[subject]}</span>
+          <span class="subject-name">{subject}</span>
+          <span class="subject-count">
+            {questions
+              .filter((q) => q.subject === subject)
+              .length.toString()
+              .padStart(2, '0')}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <div class="desk-note">
+    <Icon name="spark" size={19} />
+    <p>
+      <strong>Built while learning. Shared as we go.</strong> This is a growing
+      journal, not a finished question bank. New questions, thoughtful
+      explanations, and honest progress.
+    </p>
+  </div>
+</Layout>

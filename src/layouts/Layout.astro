@@ -1,0 +1,238 @@
+---
+import '../styles/global.css';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/public-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import 'katex/dist/katex.min.css';
+import Icon from '../components/Icon';
+interface Props {
+  title?: string;
+  description?: string;
+  active?: string;
+  wide?: boolean;
+  noindex?: boolean;
+}
+const {
+  title,
+  description = 'An open study journal for GATE CS & IT. Thoughtful questions, clear explanations, and a little progress every day.',
+  active = 'desk',
+  wide = false,
+  noindex = false,
+} = Astro.props;
+const navigation = [
+  { href: '/', label: 'Study desk', name: 'book', id: 'desk' },
+  {
+    href: '/questions/',
+    label: 'Question bank',
+    name: 'grid',
+    id: 'questions',
+  },
+  { href: '/sets/', label: 'Daily sets', name: 'layers', id: 'sets' },
+  { href: '/review/', label: 'My revision', name: 'bookmark', id: 'review' },
+  { href: '/progress/', label: 'My progress', name: 'chart', id: 'progress' },
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title ? `${title} · Gate to Life` : 'Gate to Life — One question closer.'}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content={
+        title
+          ? `${title} · Gate to Life`
+          : 'Gate to Life — One question closer.'
+      }
+    />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL('/social.svg', Astro.site)} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <script is:inline>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem('gtl-theme');
+        } catch {}
+        const theme =
+          saved === 'light' || saved === 'dark'
+            ? saved
+            : matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute('content', theme === 'dark' ? '#111820' : '#f8f9fc');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <aside class="sidebar" aria-label="Site navigation">
+      <a class="brand" href="/" aria-label="Gate to Life home">
+        <span>
+          gate<span class="brand-to">to</span>life
+          <span class="brand-dot">.</span>
+        </span>
+      </a>
+      <span class="sidebar-caption">A LITTLE BETTER, EVERY DAY</span>
+      <div class="course-tag">
+        <span class="course-dot"></span> GATE CS & IT <span>2027</span>
+      </div>
+      <nav class="nav-main">
+        {navigation.map((item) => (
+          <a
+            href={item.href}
+            class:list={['nav-item', { active: active === item.id }]}
+            aria-current={active === item.id ? 'page' : undefined}
+          >
+            <Icon name={item.name} />
+            <span>{item.label}</span>
+            {active === item.id && <span class="nav-active-mark" />}
+          </a>
+        ))}
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="tiny-label">THE IDEA IS SIMPLE</span>
+          <p>
+            Show up.
+            <br />
+            Work it out.
+            <br />
+            <em>Keep going.</em>
+          </p>
+        </div>
+        <a class="nav-item" href="/about/">
+          <Icon name="spark" />
+          <span>About this little project</span>
+        </a>
+        <a
+          class="nav-item"
+          href="https://github.com/sreenandh/gatetolife"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Icon name="github" />
+          <span>Open source on GitHub</span>
+        </a>
+      </div>
+    </aside>
+    <div class="site-body">
+      <header class="topbar">
+        <span class="topbar-title">YOUR SPACE TO FIGURE THINGS OUT.</span>
+        <a class="mobile-brand" href="/">
+          gatetolife<span>.</span>
+        </a>
+        <div class="topbar-actions">
+          <span class="guest-label">No account. Just learning.</span>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark theme"
+            title="Switch theme"
+          >
+            <span class="theme-knob"></span>
+            <span class="theme-sun">
+              <Icon name="sun" size={16} />
+            </span>
+            <span class="theme-moon">
+              <Icon name="moon" size={16} />
+            </span>
+          </button>
+          <a href="/settings/" class="icon-button" aria-label="Settings">
+            <Icon name="settings" size={20} />
+          </a>
+        </div>
+      </header>
+      <nav class="mobile-nav" aria-label="Main navigation">
+        {navigation.map((item) => (
+          <a
+            href={item.href}
+            aria-current={active === item.id ? 'page' : undefined}
+          >
+            <Icon name={item.name} size={18} />
+            <span>
+              {item.label
+                .replace('My ', '')
+                .replace('Question bank', 'Questions')
+                .replace('Study desk', 'Desk')}
+            </span>
+          </a>
+        ))}
+      </nav>
+      <main
+        id="main"
+        class:list={['main', { 'main-wide': wide }]}
+        tabindex="-1"
+      >
+        <slot />
+      </main>
+      <footer class="footer">
+        <span>Made with curiosity. Shared with everyone.</span>
+        <span>
+          Gate to Life <span aria-hidden="true">·</span>{' '}
+          <a href="/about/">An independent study journal</a>
+        </span>
+      </footer>
+    </div>
+    <div id="storage-notice" class="storage-notice" role="status" hidden>
+      Progress cannot be saved in this browser. You can keep practicing, but
+      export a backup before leaving.
+    </div>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      function label() {
+        toggle?.setAttribute(
+          'aria-label',
+          `Switch to ${document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'} theme`,
+        );
+      }
+      label();
+      toggle?.addEventListener('click', () => {
+        const next =
+          document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('gtl-theme', next);
+        } catch {}
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute('content', next === 'dark' ? '#111820' : '#f8f9fc');
+        label();
+      });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener(
+        'change',
+        (e) => {
+          let saved;
+          try {
+            saved = localStorage.getItem('gtl-theme');
+          } catch {}
+          if (!saved) {
+            document.documentElement.dataset.theme = e.matches
+              ? 'dark'
+              : 'light';
+            label();
+          }
+        },
+      );
+      window.addEventListener('study-storage-error', () => {
+        const notice = document.getElementById('storage-notice');
+        if (notice) notice.hidden = false;
+      });
+    </script>
+  </body>
+</html>

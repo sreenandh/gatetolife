@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Revision from '../components/Revision';
+import { getQuestions } from '../lib/content';
+const questions = (await getQuestions()).map(
+  ({
+    id,
+    title,
+    subject,
+    topic,
+    difficulty,
+    type,
+    revision,
+    sourceNumber,
+  }) => ({
+    id,
+    title,
+    subject,
+    topic,
+    difficulty,
+    type,
+    revision,
+    sourceNumber,
+  }),
+);
+---
+
+<Layout title="My revision" active="review" noindex>
+  <header class="page-header">
+    <div class="eyebrow">
+      <span class="line"></span>THE SECOND LOOK IS WHERE IT STICKS
+    </div>
+    <h1>
+      Worth another <em class="accent">visit.</em>
+    </h1>
+    <p>
+      The questions that challenged you, the ones you saved, and the notes you
+      left yourself. Your own little revision book.
+    </p>
+  </header>
+  <Revision questions={questions} client:load />
+</Layout>

@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StudySession from '../components/StudySession';
+import { getQuestions, sets } from '../lib/content';
+const questions = await getQuestions();
+---
+
+<Layout title="Practice" active="sets" wide noindex>
+  <StudySession questions={questions} sets={sets} client:load />
+  <noscript>
+    <div class="notice">
+      Practice sessions need JavaScript for answer selection and timing. You can
+      still read the <a href="/questions/">individual questions</a>.
+    </div>
+  </noscript>
+</Layout>

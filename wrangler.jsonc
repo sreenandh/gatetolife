@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gatetolife",
+  "compatibility_date": "2026-11-26",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "observability": { "enabled": true },
+}

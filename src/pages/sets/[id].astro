@@ -1,0 +1,60 @@
+---
+import Icon from '../../components/Icon';
+import Layout from '../../layouts/Layout.astro';
+import { sets, getQuestions } from '../../lib/content';
+export async function getStaticPaths() {
+  const questions = await getQuestions();
+  return sets.map((set) => ({
+    params: { id: set.id },
+    props: {
+      set,
+      questions: set.questionIds.map((id) =>
+        questions.find((q) => q.id === id)!,
+      ),
+    },
+  }));
+}
+const { set, questions } = Astro.props;
+---
+
+<Layout title="CS & IT Model Practice — Set 01" active="sets">
+  <nav class="breadcrumb">
+    <a href="/sets/">Daily sets</a>
+    <Icon name="chevron" size={12} />
+    <span>Model Practice 01</span>
+  </nav>
+  <header class="page-header">
+    <div class="eyebrow">
+      <span class="line"></span>CS & IT · 26 NOVEMBER 2026
+    </div>
+    <h1>{set.title}</h1>
+    <p>
+      {set.description} These questions come from the supplied English model
+      paper, an unofficial practice set. No official marks are assigned.
+    </p>
+  </header>
+  <div class="feature-actions mb-24">
+    <a class="button primary" href={`/practice/?set=${set.id}`}>
+      Practice this set
+    </a>
+    <a class="button" href={`/practice/?set=${set.id}&mode=timed`}>
+      Take a timed set
+    </a>
+  </div>
+  <div class="question-list">
+    {questions.map((q, i) => (
+      <a class="question-row" href={`/questions/${q.id}/`}>
+        <span class="q-number">{String(i + 1).padStart(2, '0')}</span>
+        <div>
+          <h3>{q.title}</h3>
+          <div class="row-meta">
+            <span>{q.subject}</span>
+            <span>{q.topic}</span>
+            <span>{q.type}</span>
+          </div>
+        </div>
+        <Icon name="chevron" size={17} />
+      </a>
+    ))}
+  </div>
+</Layout>

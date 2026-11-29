@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Settings from '../components/Settings';
+---
+
+<Layout title="Settings" active="settings" noindex>
+  <header class="page-header">
+    <div class="eyebrow">
+      <span class="line"></span>MAKE YOURSELF AT HOME
+    </div>
+    <h1>
+      Your desk. <em class="accent">Your way.</em>
+    </h1>
+    <p>A few simple controls for your theme, notes, and study history.</p>
+  </header>
+  <Settings client:load />
+</Layout>
