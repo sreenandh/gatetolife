@@ -910,6 +910,51 @@
   .question-list {
     border-top: 1px solid var(--line);
   }
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .pagination-pages {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .pagination-page {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 7px 8px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    line-height: 1;
+  }
+  .pagination-page:hover:not([aria-current='page']) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .pagination-page[aria-current='page'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .pagination-ellipsis {
+    width: 18px;
+    color: var(--faint);
+    font-family: var(--mono);
+    text-align: center;
+  }
+  .pagination-step {
+    min-width: 102px;
+  }
   .question-row {
     display: grid;
     grid-template-columns: 36px minmax(0, 1fr) auto;
@@ -2037,6 +2082,17 @@
   .list-heading .button {
     font-size: 0.69rem;
     padding: 8px 11px;
+  }
+  .pagination {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+  .pagination-pages {
+    order: -1;
+    width: 100%;
+  }
+  .pagination-step {
+    flex: 1;
   }
   .study-paper {
     padding: 21px 17px;
