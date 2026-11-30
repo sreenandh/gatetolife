@@ -24,7 +24,7 @@ export const questionSchema = z
     z.object({
       ...common,
       type: z.literal('MCQ'),
-      options: z.array(option).length(4),
+      options: z.array(option).min(2).max(4),
       answer: z.enum(['A', 'B', 'C', 'D']),
     }),
     z.object({
@@ -50,7 +50,7 @@ export const questionSchema = z
           message: 'NAT minimum exceeds maximum',
         });
     } else {
-      if (new Set(q.options.map((o) => o.id)).size !== 4)
+      if (new Set(q.options.map((o) => o.id)).size !== q.options.length)
         ctx.addIssue({ code: 'custom', message: 'Option IDs must be unique' });
       if (q.type === 'MSQ' && new Set(q.answer).size !== q.answer.length)
         ctx.addIssue({ code: 'custom', message: 'Duplicate correct options' });
@@ -95,7 +95,9 @@ export type SetInfo = {
   id: string;
   title: string;
   date: string;
+  label: string;
   description: string;
+  note: string;
   questionIds: string[];
   minutes: number;
 };

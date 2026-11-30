@@ -89,8 +89,11 @@ export const sets: SetInfo[] = [
     id: 'cs-model-01',
     title: 'A little of everything.',
     date: '2026-11-26',
+    label: 'CS & IT / MODEL PRACTICE 01',
     description:
       'Ten questions. Nine subjects. A good place to find your footing.',
+    note:
+      'These questions come from the supplied English model paper, an unofficial practice set. No official marks are assigned.',
     minutes: 20,
     questionIds: [
       'unique-mst',
@@ -103,6 +106,45 @@ export const sets: SetInfo[] = [
       'boolean-minimization',
       'balls-and-boxes',
       'unsequenced-c',
+    ],
+  },
+  {
+    id: 'cse-revision-01',
+    title: 'Fundamentals, revisited.',
+    date: '2026-11-30',
+    label: 'CS & IT / REVISION NOTES 01',
+    description:
+      'Ten supplied revision questions across COA, theory, algorithms, discrete mathematics, and aptitude.',
+    note:
+      'Adapted from supplied GATE CSE 2027 revision notes. These are unofficial practice questions, not an official GATE paper.',
+    minutes: 20,
+    questionIds: [
+      'bus-initiator-target',
+      'fsm-cfg-decidability',
+      'partition-refinement',
+      'dfs-edge-classification',
+      'halting-union',
+      'asynchronous-peripherals',
+      'essential-disease-characteristic',
+      'permutation-equal-minima',
+      'set-difference-identity',
+      'equivalence-intersection',
+    ],
+  },
+  {
+    id: 'general-aptitude-number-systems-01',
+    title: 'Three quick number checks.',
+    date: '2026-11-30',
+    label: 'GENERAL APTITUDE / NUMBER SYSTEMS',
+    description:
+      'A short warm-up on algebraic expansion, summation, and number sets.',
+    note:
+      'Adapted from supplied general-aptitude formula notes. This is supplementary practice material, not an official GATE paper.',
+    minutes: 6,
+    questionIds: [
+      'binomial-cube-expansion',
+      'sum-first-hundred-naturals',
+      'whole-number-set',
     ],
   },
 ];
@@ -125,4 +167,5 @@ export const subjectCodes: Record<string, string> = {
   'Digital Logic': 'DL',
   'Discrete Mathematics': 'DM',
   'C Programming': 'CP',
+  'General Aptitude': 'GA',
 };

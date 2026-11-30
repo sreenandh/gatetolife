@@ -90,7 +90,7 @@ const subjects = [...new Set(questions.map((q) => q.subject))];
   <ResumeBanner client:load />
   <div class="section-heading">
     <h2>
-      On the desk today <span>Set 01</span>
+      On the desk today <span>{latest.label}</span>
     </h2>
     <a class="text-link" href="/sets/">
       The daily archive
@@ -99,8 +99,17 @@ const subjects = [...new Set(questions.map((q) => q.subject))];
   <div class="home-columns">
     <section class="feature-set">
       <div class="feature-top">
-        <span class="set-number">CS & IT / MODEL PRACTICE 01</span>
-        <span class="tag">26 NOV 2026</span>
+        <span class="set-number">{latest.label}</span>
+        <time class="tag" datetime={latest.date}>
+          {new Date(`${latest.date}T12:00:00Z`)
+            .toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+              timeZone: 'Asia/Kolkata',
+            })
+            .toUpperCase()}
+        </time>
       </div>
       <h2>{latest.title}</h2>
       <p>{latest.description}</p>

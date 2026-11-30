@@ -17,21 +17,25 @@ export async function getStaticPaths() {
 const { set, questions } = Astro.props;
 ---
 
-<Layout title="CS & IT Model Practice — Set 01" active="sets">
+<Layout title={`${set.title} — Gate to Life`} active="sets">
   <nav class="breadcrumb">
     <a href="/sets/">Daily sets</a>
     <Icon name="chevron" size={12} />
-    <span>Model Practice 01</span>
+    <span>{set.label}</span>
   </nav>
   <header class="page-header">
     <div class="eyebrow">
-      <span class="line"></span>CS & IT · 26 NOVEMBER 2026
+      <span class="line"></span>{set.label} · {new Date(`${set.date}T12:00:00Z`)
+        .toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'Asia/Kolkata',
+        })
+        .toUpperCase()}
     </div>
     <h1>{set.title}</h1>
-    <p>
-      {set.description} These questions come from the supplied English model
-      paper, an unofficial practice set. No official marks are assigned.
-    </p>
+    <p>{set.description} {set.note}</p>
   </header>
   <div class="feature-actions mb-24">
     <a class="button primary" href={`/practice/?set=${set.id}`}>

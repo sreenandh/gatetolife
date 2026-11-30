@@ -21,7 +21,7 @@ import { sets } from '../../lib/content';
     {[...sets].reverse().map((set) => (
       <section class="feature-set">
         <div class="feature-top">
-          <span class="set-number">CS & IT / MODEL PRACTICE 01</span>
+          <span class="set-number">{set.label}</span>
           <time class="tag" datetime={set.date}>
             {new Date(`${set.date}T12:00:00Z`)
               .toLocaleDateString('en-GB', {
@@ -44,7 +44,7 @@ import { sets } from '../../lib/content';
             <Icon name="clock" size={16} />
             {set.minutes} minutes
           </span>
-          <span>Unofficial model set</span>
+          <span>Unofficial practice set</span>
         </div>
         <div class="feature-actions">
           <a class="button primary" href={`/practice/?set=${set.id}`}>
