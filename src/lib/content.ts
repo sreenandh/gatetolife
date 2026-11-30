@@ -147,6 +147,29 @@ export const sets: SetInfo[] = [
       'whole-number-set',
     ],
   },
+  {
+    id: 'cse-revision-02',
+    title: 'Ten principles under pressure.',
+    date: '2026-12-01',
+    label: 'CS & IT / REVISION NOTES 02',
+    description:
+      'A focused ten-question revision set across operating systems, theory of computation, aptitude, and digital logic.',
+    note:
+      'Adapted from supplied GATE CSE 2027 revision notes dated 30 November 2026. These are unofficial practice questions, not an official GATE paper.',
+    minutes: 20,
+    questionIds: [
+      'lru-page-faults',
+      'disk-scheduling-order',
+      'finite-language-pumping-length',
+      'pumping-lemma-identification',
+      'pumping-lemma-prefix-bound',
+      'successive-percentages-original',
+      'priority-inheritance',
+      'weighted-percentage-ratio',
+      'sstf-seek-time',
+      'two-way-switch-xnor',
+    ],
+  },
 ];
 export function validateSets(questions: Question[]) {
   const ids = new Set(questions.map((q) => q.id));
