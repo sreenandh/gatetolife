@@ -170,6 +170,20 @@ export const sets: SetInfo[] = [
       'two-way-switch-xnor',
     ],
   },
+  {
+    id: 'cse-revision-03',
+    title: 'Connections that count.',
+    date: '2026-12-03',
+    label: 'CS & IT / REVISION NOTES 03',
+    description: 'Ten questions on graph algorithms, memory, grammar, and mathematics.',
+    note: 'Adapted from the supplied 1 December 2026 revision notes. Some wording has been clarified and the SCC graph is written as an edge list. Unofficial practice material.',
+    minutes: 20,
+    questionIds: [
+      'floyd-warshall-technique', 'palindrome-grammar', 'bfs-distance-order',
+      'tangent-logarithm-limit', 'statistics-method-matching', 'virtual-memory-backing',
+      'isa-expansion-bus', 'dfs-leaf-neighbour-cycle', 'flash-eeprom', 'scc-shared-cycles',
+    ],
+  },
 ];
 export function validateSets(questions: Question[]) {
   const ids = new Set(questions.map((q) => q.id));
@@ -191,4 +205,5 @@ export const subjectCodes: Record<string, string> = {
   'Discrete Mathematics': 'DM',
   'C Programming': 'CP',
   'General Aptitude': 'GA',
+  'Engineering Mathematics': 'EM',
 };
