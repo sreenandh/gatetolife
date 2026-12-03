@@ -184,6 +184,29 @@ export const sets: SetInfo[] = [
       'isa-expansion-bus', 'dfs-leaf-neighbour-cycle', 'flash-eeprom', 'scc-shared-cycles',
     ],
   },
+  {
+    id: 'cse-revision-04',
+    title: 'What connects to what.',
+    date: '2026-12-04',
+    label: 'CS & IT / REVISION NOTES 04',
+    description:
+      'Ten questions on buses, scheduling, compilers, shortest paths, C, aptitude, and networks.',
+    note:
+      'Adapted from the supplied 3–4 December 2026 revision notes. The monitor question has been corrected and the subnet question is framed as a bitwise exercise. Unofficial practice material.',
+    minutes: 20,
+    questionIds: [
+      'single-bus-tradeoff',
+      'scheduling-method-matching',
+      'cross-compiler-bootstrap',
+      'monitor-display-interface',
+      'shortest-path-edge-increase',
+      'c-sizeof-literals',
+      'alphabet-jump-outlier',
+      'email-user-transfer-agents',
+      'noncontiguous-subnet-mask',
+      'on-demand-mail-relay',
+    ],
+  },
 ];
 export function validateSets(questions: Question[]) {
   const ids = new Set(questions.map((q) => q.id));
@@ -204,6 +227,7 @@ export const subjectCodes: Record<string, string> = {
   'Digital Logic': 'DL',
   'Discrete Mathematics': 'DM',
   'C Programming': 'CP',
+  'Compiler Design': 'CD',
   'General Aptitude': 'GA',
   'Engineering Mathematics': 'EM',
 };
